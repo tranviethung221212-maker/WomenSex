@@ -1,0 +1,440 @@
+# WomenSex <!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Văn A | Web Profile</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --border: #334155;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .theme-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 50%;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin-top: 0.4rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      padding: 4rem 0;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h1 {
+      font-size: 2.75rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h1 span {
+      color: var(--primary);
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      display: inline-block;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .avatar {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--surface);
+      box-shadow: var(--shadow);
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 4rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Card Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Skills */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .skill-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 2rem 0;
+      }
+
+      .hero-text h1 {
+        font-size: 2.1rem;
+      }
+
+      .btn-group {
+        justify-content: center;
+      }
+
+      .nav-links a {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh điều hướng -->
+  <header>
+    <nav class="nav">
+      <a href="#" class="logo">VanA.dev</a>
+      <div class="nav-links">
+        <a href="#about">Giới thiệu</a>
+        <a href="#skills">Kỹ năng</a>
+        <a href="#projects">Dự án</a>
+        <a href="#contact">Liên hệ</a>
+        <button class="theme-btn" id="themeToggle">🌙 Tối</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Phần mở đầu (Hero) -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge">👋 Xin chào, mình là</span>
+        <h1>Nguyễn Văn A<br /><span>Lập trình viên Web</span></h1>
+        <p>
+          Mình thích xây dựng những giao diện web sạch sẽ, nhanh nhạy và dễ sử dụng. 
+          Luôn học hỏi công nghệ mới để tạo ra các sản phẩm thực tế có giá trị.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">Xem dự án</a>
+          <a href="#contact" class="btn btn-outline">Liên hệ ngay</a>
+        </div>
+      </div>
+      <!-- Bạn có thể thay div này bằng thẻ <img src="anh-cua-ban.jpg" class="avatar" alt="Avatar"> -->
+      <div class="avatar">A</div>
+    </section>
+
+    <!-- Giới thiệu -->
+    <section id="about">
+      <h2 class="section-title">Giới thiệu</h2>
+      <div class="card">
+        <p>
+          Mình có niềm đam mê với thiết kế giao diện (UI/UX) và phát triển ứng dụng web. 
+          Với kinh nghiệm làm việc cùng HTML, CSS, JavaScript và các framework hiện đại, 
+          mình luôn chú trọng vào trải nghiệm người dùng, tốc độ tải trang và khả năng hiển thị tốt trên mọi thiết bị.
+        </p>
+      </div>
+    </section>
+
+    <!-- Kỹ năng -->
+    <section id="skills">
+      <h2 class="section-title">Kỹ năng</h2>
+      <div class="skills-wrap">
+        <span class="skill-tag">HTML5 / CSS3</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag">Git & GitHub</span>
+        <span class="skill-tag">Responsive Design</span>
+        <span class="skill-tag">Figma</span>
+      </div>
+    </section>
+
+    <!-- Dự án -->
+    <section id="projects">
+      <h2 class="section-title">Dự án tiêu biểu</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Website Bán Hàng Mini</h3>
+          <p>Trang thương mại điện tử đơn giản có giỏ hàng, lọc sản phẩm và giao diện thân thiện với điện thoại.</p>
+        </div>
+        <div class="card">
+          <h3>Ứng dụng Quản lý Công việc</h3>
+          <p>Công cụ To-Do List giúp thêm, sửa, xóa và lưu trữ công việc trực tiếp trên trình duyệt (LocalStorage).</p>
+        </div>
+        <div class="card">
+          <h3>Landing Page Sự kiện</h3>
+          <p>Trang giới thiệu sự kiện hiện đại, tối ưu hiệu ứng cuộn và form đăng ký trực tuyến.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liên hệ -->
+    <section id="contact">
+      <h2 class="section-title">Liên hệ</h2>
+      <div class="contact-box">
+        <p>Bạn có ý tưởng dự án hoặc muốn hợp tác? Đừng ngại nhắn tin cho mình nhé!</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <strong>Email</strong>
+            <span>nguyenvana@example.com</span>
+          </div>
+          <div class="contact-item">
+            <strong>GitHub</strong>
+            <span>github.com/nguyenvana</span>
+          </div>
+          <div class="contact-item">
+            <strong>Địa điểm</strong>
+            <span>Việt Nam</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Nguyễn Văn A. Thiết kế bởi HTML, CSS & JS.
+  </footer>
+
+  <!-- Chuyển đổi chế độ Sáng / Tối -->
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeToggle.textContent = isDark ? '☀️ Sáng' : '🌙 Tối';
+    });
+  </script>
+
+</body>
+</html>
